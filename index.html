@@ -639,6 +639,24 @@ nav.tabs .sm{display:none}
 .f.a{background:var(--muted);opacity:.55}.f.b{background:var(--accent)}.f.c{background:var(--muted)}
 .pg-al{font-size:.88rem;border-radius:8px;padding:10px 12px;margin-top:8px;background:var(--accent-soft)}
 .pg-al.warn{background:var(--cell-off)}
+.pg-sub{font:700 .95rem var(--f-body);margin:22px 0 2px;padding-top:16px;border-top:1px dashed var(--line)}
+.pg-lead{font-size:.86rem;color:var(--muted);margin-bottom:6px}
+.pg-ver{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:12px 14px;margin-bottom:12px;font-size:.9rem}
+.pg-ver .ic{font:800 1.1rem var(--f-body);line-height:1.2}
+.pg-ver b{display:block;font-size:1.02rem}
+.pg-ver.ok{background:color-mix(in srgb,var(--z-exc) 14%,var(--surface))}
+.pg-ver.part{background:color-mix(in srgb,var(--z-res) 18%,var(--surface))}
+.pg-ver.no{background:color-mix(in srgb,var(--z-nao) 14%,var(--surface))}
+.pg-diag{border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px}
+.pg-diag h3{font-size:.98rem}
+.pg-diag .sub{font-size:.84rem;color:var(--muted)}
+.f.p{background:var(--z-exc)}.f.m{background:var(--z-nao)}
+.pg-gap{font-size:.88rem;font-weight:600}
+.pg-vir{font-size:.88rem;background:var(--bg);border-radius:8px;padding:10px 12px}
+.pg-conta tr.h td{font-weight:700;padding-top:12px;border-bottom:2px solid var(--line)}
+.pg-dec.no > div{border-color:color-mix(in srgb,var(--z-nao) 35%,var(--line))}
+.pg-dec > div.yes{border-color:var(--z-exc)}
+.pg-zap{display:grid;align-content:center;justify-items:start;gap:4px}
 .pg-conta{width:100%;border-collapse:collapse;font-size:.84rem;margin-top:8px}
 .pg-conta td{padding:6px 2px;border-bottom:1px solid var(--line)}
 .pg-conta td:last-child{text-align:right;font-family:var(--f-data);white-space:nowrap}
@@ -666,7 +684,7 @@ nav.tabs .sm{display:none}
 .pg-vs b{font-size:1.05rem}
 .pg-vs .on b{color:var(--accent)}
 .pg-vs small{font-size:.72rem;color:var(--muted)}
-.pg-dec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:30px}
+.pg-dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding-bottom:30px}
 .pg-dec > div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
 .pg-dec b{font-family:var(--f-display);font-size:1.15rem}
 .pg-dec p{font-size:.92rem;color:var(--muted)}
@@ -1185,8 +1203,8 @@ nav.tabs .sm{display:none}
   <section class="ind-hero">
     <div>
       <div class="eyebrow">Previdência privada · regras de 2026</div>
-      <h1>PGBL: quanto você recupera no Imposto de Renda?</h1>
-      <p class="lede">Simule em um minuto quanto um aporte no PGBL até o fim do ano reduz o seu IR na declaração de 2027. A conta compara o modelo simplificado e o completo, já com a nova isenção até R$ 5 mil. Mais abaixo: por que a previdência é um dos veículos mais eficientes para o longo prazo.</p>
+      <h1>O PGBL ainda reduz o seu Imposto de Renda?</h1>
+      <p class="lede">Com o imposto mínimo de 2026, quem tem salário ou pró-labore <b>e</b> recebe dividendos pode aportar no PGBL e não economizar nada. Simule em um minuto: a conta compara o modelo simplificado e o completo, aplica a nova isenção até R$ 5 mil e o imposto mínimo acima de R$ 600 mil por ano.</p>
     </div>
     <div class="pg-prazo" id="pg-prazo" aria-live="polite"></div>
   </section>
@@ -1207,6 +1225,17 @@ nav.tabs .sm{display:none}
         <label for="pg-ja">PGBL já aportado em 2026</label>
         <input id="pg-ja" type="text" inputmode="numeric" placeholder="R$ 0">
       </div>
+      <h3 class="pg-sub">Outras rendas do ano</h3>
+      <p class="pg-lead">É aqui que se descobre se o imposto mínimo anula o PGBL. O que não tiver, deixe em branco.</p>
+      <div class="field">
+        <label for="pg-div" data-tip-title="Dividendos" data-tip="Lucros e dividendos de 2026, da sua empresa e de ações na bolsa, pelo valor bruto (antes da retenção de 10%). Estão no informe de rendimentos de cada empresa e da corretora. JCP vai no campo de aplicações." tabindex="0">Dividendos recebidos ⓘ</label>
+        <input id="pg-div" type="text" inputmode="numeric" placeholder="R$ 0">
+      </div>
+      <label class="consent pg-oficial" id="pg-lrbox" hidden><input id="pg-lr" type="checkbox"><span><b>A empresa que me paga dividendos é do lucro real</b> (ou paga IRPJ + CSLL perto de 34%). Um redutor da lei pode diminuir o imposto mínimo.</span></label>
+      <div class="row2">
+        <div class="field"><label for="pg-apl" data-tip-title="Aplicações tributadas" data-tip="Rendimento bruto recebido em 2026 em CDB, Tesouro, fundos (inclusive come-cotas), JCP e ganho em ações e ETFs. Não some LCI, LCA, CRI, CRA, debêntures incentivadas, FII, poupança nem aplicação ainda não resgatada: ficam fora do imposto mínimo. O IR é estimado em 15% e conta a seu favor." tabindex="0">Aplicações tributadas ⓘ</label><input id="pg-apl" type="text" inputmode="numeric" placeholder="R$ 0"></div>
+        <div class="field"><label for="pg-d13" data-tip-title="13º salário" data-tip="O 13º entra na renda total do imposto mínimo e o IR retido nele conta a seu favor. Pró-labore normalmente não tem 13º." tabindex="0">13º salário bruto ⓘ</label><input id="pg-d13" type="text" inputmode="numeric" placeholder="R$ 0"></div>
+      </div>
       <details class="pg-more">
         <summary>Outras deduções (deixam a conta mais precisa)</summary>
         <div class="field" style="margin-top:12px">
@@ -1218,15 +1247,16 @@ nav.tabs .sm{display:none}
           <div class="field"><label for="pg-edu" data-tip-title="Educação" data-tip="Limite de R$ 3.561,50 por pessoa (você e cada dependente). A calculadora aplica o limite." tabindex="0">Educação ⓘ</label><input id="pg-edu" type="text" inputmode="numeric" placeholder="R$ 0"></div>
         </div>
       </details>
-      <button type="button" class="linkbtn" id="pg-exemplo">Ver um exemplo preenchido</button>
+      <p class="muted" style="margin-top:14px;font-size:.88rem">Ver exemplo: <button type="button" class="linkbtn" data-pgex="clt">executivo CLT</button> · <button type="button" class="linkbtn" data-pgex="emp">empresário com dividendos</button></p>
     </section>
 
     <section class="calc pg-res" aria-labelledby="pg-res-t" aria-live="polite">
       <h2 id="pg-res-t">Seu resultado</h2>
-      <p class="muted" id="pg-vazio">Informe sua renda tributável para ver quanto o PGBL pode reduzir o seu imposto.</p>
+      <p class="muted" id="pg-vazio">Informe sua renda tributável para ver se o PGBL reduz o seu imposto.</p>
       <div id="pg-out" hidden>
+        <div class="pg-ver" id="pg-ver"></div>
         <div class="result" style="border-top:0;padding-top:0">
-          <div class="how">Você pode economizar</div>
+          <div class="how">Você economiza</div>
           <div class="big" id="pg-eco">R$ 0</div>
           <div class="how" id="pg-ecos"></div>
         </div>
@@ -1238,15 +1268,29 @@ nav.tabs .sm{display:none}
           <label for="pg-aporte" style="display:flex;justify-content:space-between"><span>Simular aporte até 30/12</span><span class="mono" id="pg-aportev">R$ 0</span></label>
           <input id="pg-aporte" type="range" min="0" max="1000" step="100" value="0">
         </div>
-        <div class="pg-bars">
-          <div class="pg-bar"><div><span>IR sem o aporte <i id="pg-msem"></i></span><b class="mono" id="pg-vsem"></b></div><div class="t"><div class="f a" id="pg-bsem"></div></div></div>
-          <div class="pg-bar"><div><span>IR com o aporte <i id="pg-mcom"></i></span><b class="mono" id="pg-vcom"></b></div><div class="t"><div class="f b" id="pg-bcom"></div></div></div>
+        <div class="pg-diag" id="pg-diag" hidden>
+          <h3>Teste do imposto mínimo</h3>
+          <p class="sub" id="pg-dsub"></p>
+          <div class="pg-bar"><div><span>Imposto que você já paga</span><b class="mono" id="pg-dpago"></b></div><div class="t"><div class="f p" id="pg-bpago"></div></div></div>
+          <div class="pg-bar"><div><span>Imposto mínimo exigido</span><b class="mono" id="pg-dmin"></b></div><div class="t"><div class="f m" id="pg-bmin"></div></div></div>
+          <div class="pg-gap" id="pg-dgap"></div>
+          <div class="pg-vir" id="pg-vir" hidden></div>
         </div>
         <div id="pg-alertas"></div>
         <details class="pg-more"><summary>Ver a conta completa</summary><table class="pg-conta" id="pg-conta"></table></details>
       </div>
     </section>
   </div>
+
+  <section class="block" aria-labelledby="pg-quem-t">
+    <div class="sechead"><h2 id="pg-quem-t">Quem pode não ganhar nada com o PGBL</h2></div>
+    <div class="pg-dec no">
+      <div><span class="pg-tag">Pró-labore baixo, lucros altos</span><b>Quem vive de dividendos</b><p>O IR da tabela é pequeno perto da renda total. O imposto mínimo cobra a diferença, e o que o PGBL reduz volta inteiro nesse complemento.</p></div>
+      <div><span class="pg-tag">Simplificado ou isento</span><b>Quem não usa o modelo completo</b><p>Se o desconto de 20% continua melhor mesmo com o aporte, ou se a renda tributável é de até R$ 60 mil, não há o que deduzir.</p></div>
+      <div><span class="pg-tag">Sem previdência oficial</span><b>Quem não contribui ao INSS</b><p>Sem INSS ou regime próprio, a lei não permite a dedução.</p></div>
+      <div class="yes"><span class="pg-tag">Continua ganhando</span><b>Executivo com salário alto</b><p>Com poucos dividendos, o IR da tabela já passa do mínimo e o PGBL funciona como antes, mesmo acima de R$ 600 mil.</p></div>
+    </div>
+  </section>
 
   <section class="block" id="pg-acum" aria-labelledby="pg-acum-t">
     <div class="sechead">
@@ -1383,26 +1427,15 @@ nav.tabs .sm{display:none}
 
   <section class="cta" aria-labelledby="pg-cta-t" style="margin-block:0 22px">
     <div>
-      <h2 id="pg-cta-t">Quer que eu confira a sua conta?</h2>
-      <p>Analiso a sua declaração, as taxas e o fundo do seu plano atual, e se faz mais sentido PGBL, VGBL ou nenhum dos dois. Se o seu plano for caro, vemos a portabilidade.</p>
+      <h2 id="pg-cta-t">Quer entender o seu caso?</h2>
+      <p>Me chame no WhatsApp. Olho as suas fontes de renda, o imposto mínimo e o seu plano atual (taxas, fundo e regime) para ver se faz mais sentido PGBL, VGBL ou nenhum dos dois. Se o plano for caro, vemos a portabilidade.</p>
     </div>
-    <div id="pg-cta-body">
-      <form id="pg-lead" novalidate>
-        <div class="field"><label for="pg-nome">Nome</label><input id="pg-nome" required autocomplete="name"></div>
-        <div class="field"><label for="pg-zap">WhatsApp</label><input id="pg-zap" required inputmode="tel" autocomplete="tel" placeholder="(44) 99999-9999"></div>
-        <div class="field full"><label for="pg-email">E-mail <span style="font-weight:400;opacity:.8">(opcional)</span></label><input id="pg-email" type="email" autocomplete="email" placeholder="voce@exemplo.com"></div>
-        <div class="hp" aria-hidden="true"><label for="pg-site_url">Não preencha este campo</label><input id="pg-site_url" tabindex="-1" autocomplete="off"></div>
-        <div class="field"><label for="pg-obj">Objetivo principal</label>
-          <select id="pg-obj"><option value="Previdência / PGBL">Revisar previdência / PGBL</option><option value="aposentadoria">Aposentadoria</option><option value="reserva">Montar a reserva</option><option value="medio-prazo">Médio prazo</option><option value="educacao">Educação dos filhos</option><option value="viagem">Viagem ao exterior</option></select></div>
-        <div class="field"><label for="pg-pat">Patrimônio investido</label>
-          <select id="pg-pat"><option>Até R$ 100 mil</option><option>R$ 100 mil a R$ 500 mil</option><option>R$ 500 mil a R$ 1 milhão</option><option>Acima de R$ 1 milhão</option></select></div>
-        <label class="consent full"><input id="pg-lgpd" type="checkbox" required><span>Autorizo o contato pelo WhatsApp para agendar a reunião. Meus dados serão usados só para isso, conforme a LGPD e o <a href="privacidade.html" style="color:inherit;text-decoration:underline">aviso de privacidade</a>.</span></label>
-        <button class="btn full" type="submit">Quero revisar minha previdência</button>
-        <p class="full" id="pg-err" hidden style="font-size:.86rem;font-weight:600"></p>
-      </form>
+    <div class="pg-zap">
+      <a class="btn wa" id="pg-wa" href="https://wa.me/5544999844019?text=Ol%C3%A1%2C%20Welton!%20Simulei%20o%20PGBL%20no%20painel%20e%20quero%20entender%20o%20meu%20caso." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <p style="font-size:.9rem">WhatsApp: (44) 99984-4019</p>
     </div>
   </section>
-  <p class="ind-foot muted" style="padding-bottom:34px">Simulação educativa, não é recomendação de investimento. Considera a tabela progressiva anual do ano-calendário 2026, o desconto simplificado de 20% limitado a R$ 17.640,00, o redutor da Lei 15.270/2025 e o limite de dedução do PGBL de 12% da renda tributável. Não considera a tributação mínima para rendas acima de R$ 600 mil por ano, pensão alimentícia nem livro-caixa. Exemplos de rentabilidade com 10% ao ano bruto, constante, mesma taxa nas comparações; fundos de previdência não têm garantia do FGC. O prazo final de aporte varia por seguradora e costuma ser anterior ao último dia útil do ano.</p>
+  <p class="ind-foot muted" style="padding-bottom:34px">Simulação educativa, não é recomendação de investimento. Considera a tabela progressiva anual do ano-calendário 2026, o desconto simplificado de 20% limitado a R$ 17.640,00, o redutor da Lei 15.270/2025, o limite de dedução do PGBL de 12% da renda tributável e a tributação mínima da mesma lei: alíquota de 0% a 10% sobre a renda total acima de R$ 600 mil por ano, sem nenhuma dedução na base, abatidos o IR da declaração (já reduzido pelo PGBL), o IR do 13º e o IR das aplicações (estimado em 15%). Ficam fora da base poupança, LCI, LCA, CRI, CRA, debêntures incentivadas, FII, Fiagro, heranças, doações e ganhos de capital fora de bolsa. A retenção de 10% sobre dividendos é tratada como antecipação. Não aplica o redutor do limite de 34% entre empresa e sócio, nem considera pensão alimentícia, livro-caixa, PLR e resgates de previdência. Exemplos de rentabilidade com 10% ao ano bruto, constante, mesma taxa nas comparações; fundos de previdência não têm garantia do FGC. O prazo final de aporte varia por seguradora e costuma ser anterior ao último dia útil do ano.</p>
 </main>
 
 <main class="wrap" id="view-indicadores" hidden>
@@ -3202,29 +3235,48 @@ document.getElementById("pg-perfil").addEventListener("change",pgDesenharAcum);
 document.getElementById("pg-modo").addEventListener("change",pgDesenharAcum);
 
 /* ===================== PGBL ===================== */
-/* Motor: IRPF ano-calendário 2026 (declaração 2027). Lei 15.270/2025 (redutor anual), desconto simplificado de R$ 17.640,00 */
+/* Motor: IRPF ano-calendário 2026 (declaração 2027). Lei 15.270/2025: redutor anual e tributação mínima (art. 16-A da Lei 9.250/1995) */
 const PG = {
   faixas: [[29145.60,0,0],[33919.80,0.075,2185.92],[45012.60,0.15,4729.91],[55976.16,0.225,8105.85],[Infinity,0.275,10904.66]],
+  faixasMes: [[2428.80,0,0],[2826.65,0.075,182.16],[3751.05,0.15,394.16],[4664.68,0.225,675.49],[Infinity,0.275,908.73]],
   simplPct:0.20, simplTeto:17640.00, dependente:2275.08, educTeto:3561.50, pgblPct:0.12,
-  red1Lim:60000, red1Max:2694.15, red2Lim:88200, red2A:8429.73, red2B:0.095575
+  red1Lim:60000, red1Max:2694.15, red2Lim:88200, red2A:8429.73, red2B:0.095575,
+  redM1Lim:5000, redM1Max:312.89, redM2Lim:7350, redM2A:978.62, redM2B:0.133145,
+  minLim:600000, minTop:1200000, minMax:0.10, exclAplic:0.15
 };
-function pgTabela(base){ if (base <= 0) return 0; for (const [lim,a,d] of PG.faixas) if (base <= lim) return Math.max(0, base*a - d); }
+function pgTab(fx, base){ if (base <= 0) return 0; for (const [lim,a,d] of fx) if (base <= lim) return Math.max(0, base*a - d); }
+function pgTabela(base){ return pgTab(PG.faixas, base); }
 function pgRedutor(R, imp){ let r = 0; if (R <= PG.red1Lim) r = PG.red1Max; else if (R <= PG.red2Lim) r = PG.red2A - PG.red2B*R; return Math.max(0, Math.min(r, imp)); }
 function pgIR(R, base){ const b = pgTabela(base); return Math.max(0, b - pgRedutor(R, b)); }
+/* IR do 13º: tributação exclusiva pela tabela mensal, com o redutor mensal */
+function pgIR13(v){ if (v <= 0) return 0; const b = pgTab(PG.faixasMes, v); let r = 0; if (v <= PG.redM1Lim) r = PG.redM1Max; else if (v <= PG.redM2Lim) r = PG.redM2A - PG.redM2B*v; return Math.max(0, b - Math.max(0, Math.min(r, b))); }
+/* Imposto mínimo: alíquota de 0% (R$ 600 mil) a 10% (R$ 1,2 milhão) sobre a renda total, sem deduções */
+function pgAliqMin(T){ if (T <= PG.minLim) return 0; if (T >= PG.minTop) return PG.minMax; return (T/60000 - 10)/100; }
 function pgCalcular(inp){
   const R = Math.max(0, +inp.renda || 0), inss = Math.max(0, +inp.inss || 0), dep = Math.max(0, Math.floor(+inp.dependentes || 0));
   const med = Math.max(0, +inp.medicas || 0), educ = Math.min(Math.max(0, +inp.educacao || 0), PG.educTeto*(1+dep));
   const ja = Math.max(0, +inp.jaAportado || 0), oficial = inp.contribuiOficial !== false;
+  const div = Math.max(0, +inp.dividendos || 0), apl = Math.max(0, +inp.aplicacoes || 0), d13 = Math.max(0, +inp.decimo || 0);
   const limite = PG.pgblPct*R, jaDed = oficial ? Math.min(ja, limite) : 0, espaco = oficial ? Math.max(0, limite - ja) : 0;
   const aporte = inp.aporte == null ? espaco : Math.max(0, +inp.aporte), aporteDed = Math.min(aporte, espaco);
   const baseSimpl = Math.max(0, R - Math.min(PG.simplPct*R, PG.simplTeto));
   const baseCompSem = Math.max(0, R - inss - dep*PG.dependente - med - educ - jaDed), baseCompCom = Math.max(0, baseCompSem - aporteDed);
   const irSimpl = pgIR(R, baseSimpl), irCompSem = pgIR(R, baseCompSem), irCompCom = pgIR(R, baseCompCom);
-  const irSem = Math.min(irSimpl, irCompSem), irCom = Math.min(irSimpl, irCompCom), economia = Math.max(0, irSem - irCom);
-  return { R, limite, espaco, aporte, aporteDed, excedente:Math.max(0, aporte - aporteDed), baseSimpl, baseCompSem, baseCompCom,
+  const irSem = Math.min(irSimpl, irCompSem), irCom = Math.min(irSimpl, irCompCom), ecoIRPF = Math.max(0, irSem - irCom);
+  const irExcl = PG.exclAplic*apl, ir13 = pgIR13(d13), cred = irExcl + ir13;
+  const T = R + div + apl + d13, aliqMin = pgAliqMin(T), impMin = aliqMin*T;
+  const compSem = Math.max(0, impMin - irSem - cred), compCom = Math.max(0, impMin - irCom - cred);
+  const totSem = irSem + compSem, totCom = irCom + compCom, economia = Math.max(0, totSem - totCom);
+  const pagoSem = irSem + cred, pagoCom = irCom + cred;
+  /* Ponto de virada: dividendos no ano a partir dos quais o benefício começa a cair (dv1) e some (dv2) */
+  const outros = R + apl + d13;
+  const acha = alvo => { if (pgAliqMin(outros)*outros >= alvo) return 0; let lo = 0, hi = 1e10; for (let i = 0; i < 80; i++){ const m = (lo+hi)/2, t = outros + m; if (pgAliqMin(t)*t >= alvo) hi = m; else lo = m; } return hi; };
+  const dv1 = ecoIRPF > 0 ? acha(pagoCom) : null, dv2 = ecoIRPF > 0 ? acha(pagoSem) : null;
+  return { R, div, apl, d13, T, aliqMin, impMin, irExcl, ir13, cred, compSem, compCom, totSem, totCom, ecoIRPF, pagoSem, pagoCom, dv1, dv2,
+    limite, espaco, aporte, aporteDed, excedente:Math.max(0, aporte - aporteDed), baseSimpl, baseCompSem, baseCompCom,
     irSimpl, irCompSem, irCompCom, irSem, irCom, economia, pct: aporte > 0 ? economia/aporte : 0,
     modeloSem: irCompSem <= irSimpl ? "completo" : "simplificado", modeloCom: irCompCom < irSimpl ? "completo" : "simplificado",
-    faixa: R <= PG.red1Lim ? "isenta" : R <= PG.red2Lim ? "redutor" : "cheia", oficial };
+    faixa: R <= PG.red1Lim ? "isenta" : R <= PG.red2Lim ? "redutor" : "cheia", oficial, lucroReal: !!inp.lucroReal };
 }
 (function(){
   const $ = id => document.getElementById(id);
@@ -3239,7 +3291,18 @@ function pgCalcular(inp){
   $("pg-prazo").innerHTML = dias > 0 ? `Faltam <b>${dias} dias</b> para aportar e abater no IR 2027` : "O prazo de 2026 terminou";
 
   function ler(){ return { renda:num($("pg-renda").value), inss:num($("pg-inss").value), jaAportado:num($("pg-ja").value), dependentes:dep,
-    medicas:num($("pg-med").value), educacao:num($("pg-edu").value), contribuiOficial:$("pg-oficial").checked }; }
+    medicas:num($("pg-med").value), educacao:num($("pg-edu").value), contribuiOficial:$("pg-oficial").checked,
+    dividendos:num($("pg-div").value), aplicacoes:num($("pg-apl").value), decimo:num($("pg-d13").value), lucroReal:$("pg-lr").checked }; }
+  const pct = v => (v*100).toLocaleString("pt-BR", {maximumFractionDigits:1}) + "%";
+  function veredito(r){
+    if (!r.oficial) return ["no","✕","Não vale para você","Sem contribuição ao INSS ou regime próprio, o PGBL não é dedutível."];
+    if (r.faixa === "isenta") return ["no","✕","Não vale para você","Com renda tributável de até R$ 60 mil, o seu IR já é zero. Não há o que deduzir."];
+    if (r.espaco <= 0) return ["no","✕","Limite já usado","Você já aportou os 12% da renda. Novos aportes não são deduzidos."];
+    if (r.ecoIRPF <= 0) return ["no","✕","Não vale para você","Mesmo com o aporte, o modelo simplificado continua melhor. Sem dedução, não há economia."];
+    if (r.economia < 1) return ["no","✕","Não vale: o imposto mínimo anula",`O aporte reduziria ${brl(r.ecoIRPF)} no IR da tabela, mas o imposto mínimo cobra a mesma diferença.`];
+    if (r.economia < r.ecoIRPF - 1) return ["part","!","Vale só em parte",`O imposto mínimo come ${brl(r.ecoIRPF - r.economia)} dos ${brl(r.ecoIRPF)} que o PGBL reduziria.`];
+    return ["ok","✓","Vale a pena","O aporte reduz o seu imposto e o imposto mínimo não interfere."];
+  }
 
   function render(){
     const inp = ler();
@@ -3251,41 +3314,66 @@ function pgCalcular(inp){
     inp.aporte = +sl.value; const r = pgCalcular(inp);
     $("pg-aportev").textContent = brl(r.aporte);
     $("pg-eco").textContent = brl(r.economia);
-    $("pg-ecos").textContent = r.economia > 0 ? `de IR a menos na declaração de 2027 (restituição maior ou imposto menor), aportando ${brl(r.aporte)}.` : "Com estes dados, o aporte no PGBL não reduz o seu imposto.";
+    const [vc, vi, vt, vs] = veredito(r);
+    $("pg-ver").className = "pg-ver " + vc;
+    $("pg-ver").innerHTML = `<span class="ic">${vi}</span><div><b>${vt}</b>${vs}</div>`;
+    $("pg-ecos").textContent = r.economia > 0 ? `de IR a menos na declaração de 2027, aportando ${brl(r.aporte)}.` : "Com estes dados, o aporte não reduz o seu imposto.";
     $("pg-kmax").textContent = brl(r.espaco);
-    $("pg-kpct").textContent = (r.pct*100).toLocaleString("pt-BR", {maximumFractionDigits:1}) + "%";
-    const mx = Math.max(r.irSem, 1);
-    $("pg-bsem").style.width = (r.irSem/mx*100) + "%"; $("pg-bcom").style.width = (r.irCom/mx*100) + "%";
-    $("pg-vsem").textContent = brl(r.irSem); $("pg-vcom").textContent = brl(r.irCom);
-    $("pg-msem").textContent = "· " + r.modeloSem; $("pg-mcom").textContent = "· " + r.modeloCom;
-    const A = [];
-    if (!r.oficial) A.push(["warn","Sem contribuição ao INSS ou a regime próprio, o PGBL não é dedutível. Para investir para a aposentadoria, o VGBL tende a fazer mais sentido."]);
-    else if (r.faixa === "isenta") A.push(["warn","Com renda tributável de até R$ 60 mil no ano, a nova regra já zera o seu IR. Não há imposto para deduzir: o PGBL não traz ganho fiscal. O VGBL costuma ser mais adequado."]);
-    else if (r.espaco <= 0) A.push(["warn","Você já usou todo o limite de 12%. Aportes adicionais em previdência fazem mais sentido no VGBL."]);
-    else if (r.economia <= 0) A.push(["warn","Mesmo com o aporte, o modelo simplificado continua mais vantajoso para você. Nesse caso o PGBL não gera economia; avalie o VGBL."]);
-    else {
-      A.push(["ok", r.modeloSem === "simplificado" && r.modeloCom === "completo" ? "Com o aporte, o modelo <b>completo</b> passa a valer mais que o simplificado. Lembre de trocar o modelo na declaração." : "Declare no modelo <b>completo</b> para aproveitar o benefício."]);
-      if (r.faixa === "redutor") A.push(["warn","Na faixa de R$ 60 mil a R$ 88,2 mil, o redutor da nova lei já diminui o imposto, então a economia com PGBL é menor do que a alíquota sugere."]);
-      if (r.pct < 0.12 && r.aporte > 0) A.push(["warn","A economia é menor que 12% do aporte. Como no resgate você paga pelo menos 10% sobre o total, a vantagem fica apertada: o custo do plano faz diferença."]);
+    $("pg-kpct").textContent = pct(r.pct);
+    $("pg-lrbox").hidden = !(r.div > 0 && r.impMin > 0);
+    const mostra = r.ecoIRPF > 0 && (r.T > PG.minLim*0.8 || r.div > 0);
+    $("pg-diag").hidden = !mostra;
+    if (mostra){
+      $("pg-dsub").textContent = r.T > PG.minLim ? `Renda total de ${brl(r.T)}: a lei exige pelo menos ${pct(r.aliqMin)} de imposto sobre ela, sem nenhuma dedução.` : `Renda total de ${brl(r.T)}: abaixo de R$ 600 mil, não há imposto mínimo.`;
+      const mx = Math.max(r.pagoCom, r.impMin, 1);
+      $("pg-dpago").textContent = brl(r.pagoCom) + (r.T > 0 ? " · " + pct(r.pagoCom/r.T) : "");
+      $("pg-dmin").textContent = brl(r.impMin) + " · " + pct(r.aliqMin);
+      $("pg-bpago").style.width = (r.pagoCom/mx*100) + "%"; $("pg-bmin").style.width = (r.impMin/mx*100) + "%";
+      const folga = r.pagoCom - r.impMin;
+      $("pg-dgap").innerHTML = folga >= 0 ? `✓ Com o aporte, você ainda paga <b>${brl(folga)}</b> acima do mínimo. O PGBL funciona.` : `✕ Faltam <b>${brl(-folga)}</b> para chegar ao mínimo: esse valor vira complemento, e o que o PGBL reduziu volta nele.`;
+      const V = $("pg-vir");
+      if (r.dv2 != null && r.dv2 > 0){
+        V.hidden = false;
+        if (r.div >= r.dv2) V.innerHTML = `<b>Ponto de virada:</b> com a sua renda, o PGBL deixa de economizar quando os dividendos passam de <b>${brl(r.dv2)}</b> no ano. Você já está acima disso.`;
+        else if (r.div > r.dv1) V.innerHTML = `<b>Ponto de virada:</b> o benefício já começou a cair (a partir de ${brl(r.dv1)} em dividendos) e zera em <b>${brl(r.dv2)}</b> no ano.`;
+        else V.innerHTML = `<b>Ponto de virada:</b> o PGBL segue valendo enquanto os seus dividendos no ano ficarem abaixo de <b>${brl(r.dv1)}</b>. Acima de <b>${brl(r.dv2)}</b>, a economia some.`;
+      } else V.hidden = true;
     }
-    if (r.excedente > 0) A.push(["warn", `<b>${brl(r.excedente)}</b> do valor simulado passa do limite de 12% e não é deduzido. Esse excedente pode ir para um VGBL.`]);
+    const A = [];
+    if (vc === "no" && r.oficial) A.push(["warn","Se o objetivo é aposentadoria, o <b>VGBL</b> tende a ser melhor aqui: no resgate, o IR incide só sobre o rendimento."]);
+    if (vc === "no" && r.ecoIRPF > 0 && r.economia < 1){ const s = r.aporte*Math.pow(1.1, 10);
+      A.push(["warn", `No resgate, o PGBL tributa o valor total. ${brl(r.aporte)} aplicados por 10 anos a 10% a.a. pagariam ${brl(s*0.1)} de IR no PGBL, contra ${brl((s - r.aporte)*0.1)} no VGBL.`]); }
+    if (vc === "ok" || vc === "part"){
+      A.push(["ok", r.modeloSem === "simplificado" && r.modeloCom === "completo" ? "Com o aporte, o modelo <b>completo</b> passa a valer mais que o simplificado. Lembre de trocar na declaração." : "Declare no modelo <b>completo</b> para aproveitar a dedução."]);
+      if (r.faixa === "redutor") A.push(["warn","Na faixa de R$ 60 mil a R$ 88,2 mil, o redutor da nova lei já diminui o imposto, então a economia é menor do que a alíquota sugere."]);
+      if (r.pct < 0.12 && r.aporte > 0) A.push(["warn","A economia é menor que 12% do aporte. Como o resgate paga pelo menos 10% sobre o total, a vantagem fica apertada e o custo do plano decide."]);
+    }
+    if (r.lucroReal && r.impMin > 0 && r.div > 0) A.push(["warn","Se a empresa já paga perto de 34% de IRPJ + CSLL, o redutor da Lei 15.270/2025 pode diminuir ou zerar o imposto mínimo, e o PGBL volta a economizar. A calculadora não aplica esse redutor: o resultado é conservador."]);
+    if (r.excedente > 0) A.push(["warn", `<b>${brl(r.excedente)}</b> do valor simulado passa do limite de 12% e não é deduzido. O excedente pode ir para um VGBL.`]);
     $("pg-alertas").innerHTML = A.map(([c,t]) => `<div class="pg-al ${c}">${t}</div>`).join("");
-    const rows = [["Renda tributável",r.R],["Limite do PGBL (12%)",r.limite],["Aporte deduzido agora",r.aporteDed],["Base · simplificado",r.baseSimpl],["IR · simplificado",r.irSimpl],
-      ["Base · completo sem aporte",r.baseCompSem],["IR · completo sem aporte",r.irCompSem],["Base · completo com aporte",r.baseCompCom],["IR · completo com aporte",r.irCompCom],["Economia",r.economia]];
-    $("pg-conta").innerHTML = rows.map(([a,b]) => `<tr><td>${a}</td><td>${brl2(b)}</td></tr>`).join("");
+    const rows = [["h","IR da declaração"],["Renda tributável",r.R],["Limite do PGBL (12%)",r.limite],["Aporte deduzido agora",r.aporteDed],
+      ["IR · simplificado",r.irSimpl],["IR · completo sem aporte",r.irCompSem],["IR · completo com aporte",r.irCompCom]];
+    if (r.T > PG.minLim || r.div > 0 || r.apl > 0 || r.d13 > 0) rows.push(["h","Imposto mínimo"],["Renda total (sem deduções)",r.T],[`Imposto mínimo (${pct(r.aliqMin)})`,r.impMin],
+      ["IR das aplicações (est. 15%)",r.irExcl],["IR do 13º (est.)",r.ir13],["Complemento · sem aporte",r.compSem],["Complemento · com aporte",r.compCom]);
+    rows.push(["h","Resultado"],["Imposto total · sem aporte",r.totSem + r.cred],["Imposto total · com aporte",r.totCom + r.cred],["Economia",r.economia]);
+    $("pg-conta").innerHTML = rows.map(x => x[0] === "h" ? `<tr class="h"><td colspan="2">${x[1]}</td></tr>` : `<tr><td>${x[0]}</td><td>${brl2(x[1])}</td></tr>`).join("");
     PG_ACUM.aporte = r.aporte; PG_ACUM.economia = r.economia; pgDesenharAcum();
   }
-  ["pg-renda","pg-inss","pg-ja","pg-med","pg-edu"].forEach(id => { const el = $(id);
+  ["pg-renda","pg-inss","pg-ja","pg-med","pg-edu","pg-div","pg-apl","pg-d13"].forEach(id => { const el = $(id);
     el.addEventListener("input", () => { aporteManual = null; render(); });
     el.addEventListener("blur", () => fmtIn(el)); });
   $("pg-oficial").addEventListener("change", () => { aporteManual = null; render(); });
+  $("pg-lr").addEventListener("change", render);
   $("pg-aporte").addEventListener("input", e => { aporteManual = +e.target.value; render(); });
   $("pg-dm").onclick = () => { dep = Math.max(0, dep-1); $("pg-dep").textContent = dep; aporteManual = null; render(); };
   $("pg-dp").onclick = () => { dep = Math.min(10, dep+1); $("pg-dep").textContent = dep; aporteManual = null; render(); };
-  $("pg-exemplo").onclick = () => { $("pg-renda").value = "R$ 200.000"; $("pg-inss").value = "R$ 11.000"; $("pg-ja").value = ""; dep = 1; $("pg-dep").textContent = 1;
-    $("pg-med").value = "R$ 4.000"; $("pg-edu").value = ""; aporteManual = null; render(); };
+  const PG_EX = { clt:{"pg-renda":420000,"pg-inss":11500,"pg-d13":35000,"pg-apl":40000,"pg-div":60000,"pg-med":6000},
+                  emp:{"pg-renda":180000,"pg-inss":11500,"pg-div":900000,"pg-apl":80000} };
+  document.querySelectorAll("[data-pgex]").forEach(b => b.onclick = () => {
+    const ex = PG_EX[b.dataset.pgex];
+    ["pg-renda","pg-inss","pg-ja","pg-med","pg-edu","pg-div","pg-apl","pg-d13"].forEach(id => { $(id).value = ex[id] ? "R$ " + ex[id].toLocaleString("pt-BR") : ""; });
+    dep = 1; $("pg-dep").textContent = 1; $("pg-oficial").checked = true; aporteManual = null; render(); });
   render();
-  ligarFormulario("pg-", () => "PGBL · calculadora");
 })();
 </script>
 </body>
