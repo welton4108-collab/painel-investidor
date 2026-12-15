@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-15T08:01",
+ "gerado_em": "2026-12-15T10:28",
  "indicadores": {
   "inflacao": {
    "titulo": "Inflação: realizada × esperada",
@@ -8436,12 +8436,12 @@
   "bitcoin": {
    "titulo": "Bitcoin",
    "preco": {
-    "valor": 45441.72,
+    "valor": 45806.02,
     "data": "2026-12-15"
    },
    "mayer": {
-    "valor": 0.65,
-    "percentil": 0.042,
+    "valor": 0.66,
+    "percentil": 0.045,
     "leitura": "Barato historicamente"
    },
    "hist_mayer": [
@@ -9487,7 +9487,7 @@
     ],
     [
      "2026-12-15",
-     0.6546
+     0.6598
     ]
    ],
    "fear_greed": {
