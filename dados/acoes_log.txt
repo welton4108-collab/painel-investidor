@@ -2,12 +2,12 @@ ok   cad_cia_aberta.csv (1.5 MB, 0s)
 ok   fca_cia_aberta_2025.zip (0.4 MB, 0s)
 ok   fca_cia_aberta_2026.zip (0.4 MB, 0s)
 ok   dfp_cia_aberta_2020.zip (12.6 MB, 0s)
-ok   dfp_cia_aberta_2021.zip (13.3 MB, 12s)
+ok   dfp_cia_aberta_2021.zip (13.3 MB, 0s)
 ok   dfp_cia_aberta_2024.zip (13.4 MB, 0s)
 ok   dfp_cia_aberta_2025.zip (12.9 MB, 0s)
-ok   itr_cia_aberta_2025.zip (31.7 MB, 7s)
+ok   itr_cia_aberta_2025.zip (31.7 MB, 0s)
 ok   itr_cia_aberta_2026.zip (29.7 MB, 0s)
-ok   COTAHIST_A2026.ZIP (112.6 MB, 144s)
+ok   COTAHIST_A2026.ZIP (112.6 MB, 111s)
 COTAHIST anual até 20261215; 0 arquivo(s) diário(s) acrescentado(s) desde 20261216
 DIAG {"tk": "PETR4", "outros": ["PETR3"], "nome": "Petrobras", "setor": "Petróleo e Gás", "fin": false, "preco": 39.04, "liq": 2496703849, "vm": 538526726054, "lucro": 140421000000, "ebitda": 289816000000, "div_liq": 299869000000, "pl": 504698000000, "p_l": 3.8351, "p_vp": 1.067, "ev_ebitda": 2.8929, "ev_ebit": 4.1587, "dy": 0.0658, "roe": 0.2782, "m_ebitda": 0.4913, "m_liq": 0.238, "dl_ebitda": 1.0347, "cagr5": 0.7299, "balanco": "2026-09-30"}
 DIAG {"tk": "ITUB4", "outros": ["ITUB3"], "nome": "Itaú Unibanco", "setor": "Bancos", "fin": true, "preco": 37.61, "liq": 1335751501, "vm": 436447595560, "lucro": 47749000000, "ebitda": null, "div_liq": null, "pl": 229270000000, "p_l": 9.1405, "p_vp": 1.9036, "ev_ebitda": null, "ev_ebit": null, "dy": 0.0732, "roe": 0.2083, "m_ebitda": null, "m_liq": null, "dl_ebitda": null, "cagr5": 0.1888, "balanco": "2026-09-30"}
